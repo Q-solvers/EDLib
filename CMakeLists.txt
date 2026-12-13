@@ -33,7 +33,10 @@ include_directories(${Boost_INCLUDE_DIRS})
 include(FetchContent)
 FetchContent_Declare(cpp_arnoldi
     GIT_REPOSITORY https://github.com/Q-solvers/cpp-arnoldi.git
-    GIT_TAG v0.1.0a
+    # v0.1.1a carries the heap-overflow fix (extraction buffers sized to
+    # max(nev, nconv)); v0.1.0a predates it. The Storage::diag() nconv clamp
+    # below is kept as defense-in-depth.
+    GIT_TAG v0.1.1a
 )
 FetchContent_MakeAvailable(cpp_arnoldi)
 
@@ -144,7 +147,6 @@ endif()
 option(Testing "Enable testing" OFF)
 if(Testing)
     include(EnableGtests)
-    include_directories(${GTEST_INCLUDE_DIR})
     enable_testing()
 
     # Core-only tests: build and run regardless of EDLIB_WITH_ALPSCORE.

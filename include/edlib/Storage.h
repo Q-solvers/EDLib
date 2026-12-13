@@ -84,8 +84,8 @@ namespace edlib {
         return finalize(info);
       }
 
-      const int nconv = solver.num_converged();
       auto r = solver.eigenpairs(/*compute_vectors=*/_eval_only == 0, Prec(0));
+      int nconv = std::min(solver.num_converged(), int(r.values.size()));
 
       evals.assign(r.values.begin(), r.values.begin() + nconv);
       if (_eval_only == 0) {
